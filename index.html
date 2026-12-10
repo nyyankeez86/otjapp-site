@@ -17,7 +17,31 @@
   <meta property="og:url" content="https://otjapp.com/">
   <meta property="og:image" content="https://otjapp.com/assets/icon-512.png">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=tf2">
+  <!-- Critical styles for the TestFlight request form, inlined so it looks right even if a browser
+       still has an older cached copy of styles.css. -->
+  <style>
+    #testflight-request,#testflight-request *,#testflight-request *::before,#testflight-request *::after{box-sizing:border-box}
+    .hero,.hero-copy,#testflight-request,.tf-card,#tf-request-form{min-width:0;max-width:100%}
+    #testflight-request{margin:20px 0 0}
+    .tf-card{width:100%;max-width:36rem;padding:20px;background:#fff;border:1px solid #cfd6e2;border-radius:14px}
+    .tf-card h2{font-size:1.4rem;line-height:1.25;margin:0 0 8px;overflow-wrap:anywhere}
+    .tf-intro{margin:0 0 16px;color:#4b5a70;font-size:.95rem;overflow-wrap:anywhere}
+    #tf-request-form{width:100%;margin:0}
+    .tf-card .field{display:block;width:100%;margin:0 0 14px;min-width:0}
+    .tf-card .field label{display:block;font-weight:600;margin:0 0 6px}
+    .tf-card .field input{display:block;width:100%;max-width:100%;min-width:0;min-height:48px;padding:10px 12px;font:inherit;font-size:16px;line-height:1.3;color:#0f172a;background:#fff;border:1.5px solid #cfd6e2;border-radius:12px;-webkit-appearance:none;appearance:none}
+    .tf-card .field input:focus-visible{outline:3px solid rgba(29,78,216,.35);outline-offset:1px;border-color:#1d4ed8}
+    .tf-card .field input[aria-invalid=true]{border-color:#b91c1c}
+    .tf-card .btn{display:flex;width:100%;max-width:100%;cursor:pointer;font-family:inherit}
+    .tf-card .btn[disabled]{opacity:.65;cursor:progress}
+    .tf-card .hp{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)}
+    .tf-msg{margin:14px 0 0;font-size:.95rem;overflow-wrap:anywhere}
+    .tf-msg:empty{display:none}
+    .tf-msg.ok{background:#ecfdf5;border:1px solid #bbf7d0;color:#065f46;border-radius:10px;padding:10px 12px}
+    .tf-msg.err{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:10px 12px}
+    @media (min-width:720px){.tf-card .btn{width:auto}}
+  </style>
   
 </head>
 <body>
@@ -64,9 +88,8 @@
                 <label for="tf-email">Email</label>
                 <input id="tf-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required>
               </div>
-              <div class="hp" aria-hidden="true">
-                <label for="tf-website">Website</label>
-                <input id="tf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              <div class="hp" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+                <input id="tf-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
               </div>
               <button class="btn primary" type="submit" id="tf-submit">Request access</button>
             </form>
@@ -190,6 +213,6 @@
     <p class="legal">This site has no advertising or analytics trackers. The app icon is the official On The Job artwork.</p>
   </div>
 </footer>
-<script src="testflight-request.js" defer></script>
+<script src="testflight-request.js?v=tf2" defer></script>
 </body>
 </html>
