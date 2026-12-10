@@ -51,6 +51,28 @@
         <p class="soon">App Store and Google Play <span>Coming soon</span></p>
         <p class="note">iPhone beta: install Apple’s free TestFlight app first, then open your On The Job invite in it.</p>
         <p class="note">The app and calendars are free. Map and overtime tools are paid add-ons coming soon. The app is currently invite-only: request access in the app, and an administrator reviews it.</p>
+        <section class="section tf-request" id="testflight-request" aria-labelledby="tf-request-heading">
+          <div class="card tf-card">
+            <h2 id="tf-request-heading">Request TestFlight access</h2>
+            <p class="tf-intro" id="tf-request-intro">Enter your name and the email you use for your Apple ID, and we’ll send your TestFlight invite to that email.</p>
+            <form id="tf-request-form" novalidate aria-describedby="tf-request-intro">
+              <div class="field">
+                <label for="tf-name">Name</label>
+                <input id="tf-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+              </div>
+              <div class="field">
+                <label for="tf-email">Email</label>
+                <input id="tf-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required>
+              </div>
+              <div class="hp" aria-hidden="true">
+                <label for="tf-website">Website</label>
+                <input id="tf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <button class="btn primary" type="submit" id="tf-submit">Request access</button>
+            </form>
+            <p class="tf-msg" id="tf-request-msg" role="status" aria-live="polite"></p>
+          </div>
+        </section>
       </div>
       <figure class="phone hero-phone">
         <picture>
@@ -83,6 +105,7 @@
     </figure>
       </div>
     </section>
+
 
     <section class="section shot-section" aria-labelledby="shots-heading">
       <h2 id="shots-heading">A look at the app</h2>
@@ -167,5 +190,6 @@
     <p class="legal">This site has no advertising or analytics trackers. The app icon is the official On The Job artwork.</p>
   </div>
 </footer>
+<script src="testflight-request.js" defer></script>
 </body>
 </html>

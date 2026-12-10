@@ -112,3 +112,23 @@ code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
 }
+/* TestFlight access request form (inside the hero, under the TestFlight note) */
+.hero-copy .tf-request{margin:20px 0 0}
+.hero-copy .tf-card{max-width:36rem;padding:20px}
+.tf-card h2{font-size:1.4rem;margin:0 0 8px}
+.tf-intro{margin:0 0 16px;color:var(--muted);font-size:.95rem}
+.tf-card .field{margin:0 0 14px}
+.tf-card label{display:block;font-weight:600;margin:0 0 6px}
+.tf-card input[type=text],.tf-card input[type=email]{display:block;width:100%;min-height:48px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px}
+.tf-card input:focus-visible{outline:3px solid rgba(29,78,216,.35);outline-offset:1px;border-color:var(--accent)}
+.tf-card input[aria-invalid=true]{border-color:#b91c1c}
+.tf-card .btn{width:100%;cursor:pointer;font-family:inherit}
+.tf-card .btn[disabled]{opacity:.65;cursor:progress}
+.hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.tf-msg{margin:14px 0 0;font-size:.95rem}
+.tf-msg:empty{display:none}
+.tf-msg.ok{background:var(--ok-bg);border:1px solid var(--ok-line);color:var(--ok-fg);border-radius:10px;padding:10px 12px}
+.tf-msg.err{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:10px 12px}
+@media (min-width:720px){
+  .tf-card .btn{width:auto}
+}
