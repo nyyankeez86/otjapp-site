@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>On The Job</title>
-  <meta name="description" content="On The Job is a scheduling app for NYPD squads. Track RDOs, paydays, detail work, and team calendars. The app and calendars are free. Map and overtime tools are paid add-ons coming soon. The app is currently invite-only.">
+  <meta name="description" content="On The Job is a scheduling app for patrol squads. Track RDOs, paydays, Paid Detail, overtime, and team calendars. The app and calendars are free. Map and overtime tools are paid add-ons coming soon. The app is currently invite-only.">
   <meta name="theme-color" content="#0b1f3a">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://otjapp.com/">
@@ -13,11 +13,11 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="On The Job">
-  <meta property="og:description" content="On The Job is a scheduling app for NYPD squads. Track RDOs, paydays, detail work, and team calendars. The app and calendars are free. Map and overtime tools are paid add-ons coming soon. The app is currently invite-only.">
+  <meta property="og:description" content="On The Job is a scheduling app for patrol squads. Track RDOs, paydays, Paid Detail, overtime, and team calendars. The app and calendars are free. Map and overtime tools are paid add-ons coming soon. The app is currently invite-only.">
   <meta property="og:url" content="https://otjapp.com/">
   <meta property="og:image" content="https://otjapp.com/assets/icon-512.png">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="styles.css?v=tf2">
+  <link rel="stylesheet" href="styles.css?v=r146">
   <!-- Critical styles for the TestFlight request form, inlined so it looks right even if a browser
        still has an older cached copy of styles.css. -->
   <style>
@@ -67,7 +67,7 @@
       <div class="hero-copy">
         <img class="icon" src="assets/icon-192.png" width="72" height="72" alt="On The Job app icon: a navy shield with a patrol SUV, city skyline, bridge, and the On The Job wordmark.">
         <h1>On The Job</h1>
-        <p class="lede">A scheduling app for NYPD squads. Keep track of RDOs, paydays, detail work, and team calendars in one place.</p>
+        <p class="lede">A scheduling app for patrol squads. Keep track of RDOs, paydays, Paid Detail, overtime, and team calendars in one place.</p>
         <div class="actions">
           <a class="btn primary" href="https://nyyankeez86.github.io/FINEST-HQ/">Open the app</a>
           <a class="btn ghost" href="https://apps.apple.com/us/app/testflight/id899247664" target="_blank" rel="noopener">Get TestFlight</a>
@@ -99,32 +99,102 @@
       </div>
       <figure class="phone hero-phone">
         <picture>
-          <source type="image/webp" srcset="assets/shots/schedule.webp">
-          <img src="assets/shots/schedule.jpg" width="390" height="844" alt="Schedule and team calendars (dummy data)">
+          <source type="image/webp" srcset="assets/shots/my-schedule.webp">
+          <img src="assets/shots/my-schedule.jpg" width="390" height="844" alt="Monthly schedule with RDOs, paydays, overtime and Paid Detail markers (sample data)">
         </picture>
-        <figcaption>Schedule and team calendars</figcaption>
+        <figcaption>My schedule</figcaption>
       </figure>
-      <div class="phones" aria-label="App screenshots with dummy data">
+      <div class="phones" aria-label="App screenshots with sample data">
         <figure class="phone">
       <picture>
-        <source type="image/webp" srcset="assets/shots/schedule.webp">
-        <img src="assets/shots/schedule.jpg" width="390" height="844" alt="Schedule and team calendars (dummy data)">
+        <source type="image/webp" srcset="assets/shots/my-schedule.webp">
+        <img src="assets/shots/my-schedule.jpg" width="390" height="844" alt="Monthly schedule with RDOs, paydays, overtime and Paid Detail markers (sample data)">
       </picture>
-      <figcaption>Schedule and team calendars</figcaption>
+      <figcaption>My schedule</figcaption>
     </figure>
         <figure class="phone">
       <picture>
-        <source type="image/webp" srcset="assets/shots/overtime.webp">
-        <img src="assets/shots/overtime.jpg" width="390" height="844" alt="Overtime and paid detail (dummy data)">
+        <source type="image/webp" srcset="assets/shots/rdo-all-patrol-squads.webp">
+        <img src="assets/shots/rdo-all-patrol-squads.jpg" width="390" height="844" alt="RDO calendar showing Squad 1, Squad 2 and Squad 3 days off (sample data)" loading="lazy">
       </picture>
-      <figcaption>Overtime and paid detail</figcaption>
+      <figcaption>RDO calendar: all patrol squads</figcaption>
     </figure>
         <figure class="phone">
       <picture>
-        <source type="image/webp" srcset="assets/shots/pay.webp">
-        <img src="assets/shots/pay.jpg" width="390" height="844" alt="Paydays (dummy data)">
+        <source type="image/webp" srcset="assets/shots/pdu-calendar.webp">
+        <img src="assets/shots/pdu-calendar.jpg" width="390" height="844" alt="PDU calendar showing every PDU team (sample data)" loading="lazy">
       </picture>
-      <figcaption>Paydays</figcaption>
+      <figcaption>PDU calendar: all teams</figcaption>
+    </figure>
+        <figure class="phone">
+      <picture>
+        <source type="image/webp" srcset="assets/shots/steady-sat-sun-rdo.webp">
+        <img src="assets/shots/steady-sat-sun-rdo.jpg" width="390" height="844" alt="Steady Saturday and Sunday RDO calendar (sample data)" loading="lazy">
+      </picture>
+      <figcaption>Steady Sat/Sun RDO calendar</figcaption>
+    </figure>
+        <figure class="phone">
+      <picture>
+        <source type="image/webp" srcset="assets/shots/overtime-year.webp">
+        <img src="assets/shots/overtime-year.jpg" width="390" height="844" alt="Overtime totals for every month of the year (sample data)" loading="lazy">
+      </picture>
+      <figcaption>Overtime, month by month</figcaption>
+    </figure>
+        <figure class="phone">
+      <picture>
+        <source type="image/webp" srcset="assets/shots/overtime-entries.webp">
+        <img src="assets/shots/overtime-entries.jpg" width="390" height="844" alt="Overtime entries marked paid or unpaid across several months (sample data)" loading="lazy">
+      </picture>
+      <figcaption>Paid and unpaid overtime entries</figcaption>
+    </figure>
+        <figure class="phone">
+      <picture>
+        <source type="image/webp" srcset="assets/shots/overtime-analysis.webp">
+        <img src="assets/shots/overtime-analysis.jpg" width="390" height="844" alt="Year overtime analysis with hours by month and paid versus unpaid (sample data)" loading="lazy">
+      </picture>
+      <figcaption>Overtime analysis for the year</figcaption>
+    </figure>
+        <figure class="phone">
+      <picture>
+        <source type="image/webp" srcset="assets/shots/paid-detail-list.webp">
+        <img src="assets/shots/paid-detail-list.jpg" width="390" height="844" alt="Paid Detail list with paid and unpaid entries (sample data)" loading="lazy">
+      </picture>
+      <figcaption>Paid Detail, paid and unpaid</figcaption>
+    </figure>
+        <figure class="phone">
+      <picture>
+        <source type="image/webp" srcset="assets/shots/paid-detail-earlier.webp">
+        <img src="assets/shots/paid-detail-earlier.jpg" width="390" height="844" alt="Paid Detail entries from earlier months of the year (sample data)" loading="lazy">
+      </picture>
+      <figcaption>Paid Detail, earlier months</figcaption>
+    </figure>
+        <figure class="phone">
+      <picture>
+        <source type="image/webp" srcset="assets/shots/paid-detail-analysis.webp">
+        <img src="assets/shots/paid-detail-analysis.jpg" width="390" height="844" alt="Paid Detail analysis with details by month, paid versus unpaid (sample data)" loading="lazy">
+      </picture>
+      <figcaption>Paid Detail analysis</figcaption>
+    </figure>
+        <figure class="phone">
+      <picture>
+        <source type="image/webp" srcset="assets/shots/paydays.webp">
+        <img src="assets/shots/paydays.jpg" width="390" height="844" alt="Payday list for the year with overtime for each pay period (sample data)" loading="lazy">
+      </picture>
+      <figcaption>Paydays through the year</figcaption>
+    </figure>
+        <figure class="phone">
+      <picture>
+        <source type="image/webp" srcset="assets/shots/map-boundaries.webp">
+        <img src="assets/shots/map-boundaries.jpg" width="390" height="844" alt="Map showing precinct boundaries only" loading="lazy">
+      </picture>
+      <figcaption>Map: precinct boundaries</figcaption>
+    </figure>
+        <figure class="phone">
+      <picture>
+        <source type="image/webp" srcset="assets/shots/map-locations.webp">
+        <img src="assets/shots/map-locations.jpg" width="390" height="844" alt="Map showing precinct boundaries and precinct locations only" loading="lazy">
+      </picture>
+      <figcaption>Map: precinct locations</figcaption>
     </figure>
       </div>
     </section>
@@ -132,28 +202,107 @@
 
     <section class="section shot-section" aria-labelledby="shots-heading">
       <h2 id="shots-heading">A look at the app</h2>
-      <div class="phones shot-row" aria-label="App screenshots with dummy data">
+      <h3 class="shot-group">Calendars</h3>
+      <div class="phones shot-row" aria-label="Calendars screenshots with sample data">
         <figure class="phone">
       <picture>
-        <source type="image/webp" srcset="assets/shots/schedule.webp">
-        <img src="assets/shots/schedule.jpg" width="390" height="844" alt="Schedule and team calendars (dummy data)">
+        <source type="image/webp" srcset="assets/shots/my-schedule.webp">
+        <img src="assets/shots/my-schedule.jpg" width="390" height="844" alt="Monthly schedule with RDOs, paydays, overtime and Paid Detail markers (sample data)" loading="lazy">
       </picture>
-      <figcaption>Schedule and team calendars</figcaption>
-    </figure><figure class="phone">
+      <figcaption>My schedule</figcaption>
+    </figure>
+        <figure class="phone">
       <picture>
-        <source type="image/webp" srcset="assets/shots/overtime.webp">
-        <img src="assets/shots/overtime.jpg" width="390" height="844" alt="Overtime and paid detail (dummy data)">
+        <source type="image/webp" srcset="assets/shots/rdo-all-patrol-squads.webp">
+        <img src="assets/shots/rdo-all-patrol-squads.jpg" width="390" height="844" alt="RDO calendar showing Squad 1, Squad 2 and Squad 3 days off (sample data)" loading="lazy">
       </picture>
-      <figcaption>Overtime and paid detail</figcaption>
-    </figure><figure class="phone">
+      <figcaption>RDO calendar: all patrol squads</figcaption>
+    </figure>
+        <figure class="phone">
       <picture>
-        <source type="image/webp" srcset="assets/shots/pay.webp">
-        <img src="assets/shots/pay.jpg" width="390" height="844" alt="Paydays (dummy data)">
+        <source type="image/webp" srcset="assets/shots/pdu-calendar.webp">
+        <img src="assets/shots/pdu-calendar.jpg" width="390" height="844" alt="PDU calendar showing every PDU team (sample data)" loading="lazy">
       </picture>
-      <figcaption>Paydays</figcaption>
+      <figcaption>PDU calendar: all teams</figcaption>
+    </figure>
+        <figure class="phone">
+      <picture>
+        <source type="image/webp" srcset="assets/shots/steady-sat-sun-rdo.webp">
+        <img src="assets/shots/steady-sat-sun-rdo.jpg" width="390" height="844" alt="Steady Saturday and Sunday RDO calendar (sample data)" loading="lazy">
+      </picture>
+      <figcaption>Steady Sat/Sun RDO calendar</figcaption>
     </figure>
       </div>
-      <p class="caption">Screenshots show dummy data only, not a real officer’s schedule.</p>
+      <h3 class="shot-group">Overtime and Paid Detail</h3>
+      <div class="phones shot-row" aria-label="Overtime and Paid Detail screenshots with sample data">
+        <figure class="phone">
+      <picture>
+        <source type="image/webp" srcset="assets/shots/overtime-year.webp">
+        <img src="assets/shots/overtime-year.jpg" width="390" height="844" alt="Overtime totals for every month of the year (sample data)" loading="lazy">
+      </picture>
+      <figcaption>Overtime, month by month</figcaption>
+    </figure>
+        <figure class="phone">
+      <picture>
+        <source type="image/webp" srcset="assets/shots/overtime-entries.webp">
+        <img src="assets/shots/overtime-entries.jpg" width="390" height="844" alt="Overtime entries marked paid or unpaid across several months (sample data)" loading="lazy">
+      </picture>
+      <figcaption>Paid and unpaid overtime entries</figcaption>
+    </figure>
+        <figure class="phone">
+      <picture>
+        <source type="image/webp" srcset="assets/shots/overtime-analysis.webp">
+        <img src="assets/shots/overtime-analysis.jpg" width="390" height="844" alt="Year overtime analysis with hours by month and paid versus unpaid (sample data)" loading="lazy">
+      </picture>
+      <figcaption>Overtime analysis for the year</figcaption>
+    </figure>
+        <figure class="phone">
+      <picture>
+        <source type="image/webp" srcset="assets/shots/paid-detail-list.webp">
+        <img src="assets/shots/paid-detail-list.jpg" width="390" height="844" alt="Paid Detail list with paid and unpaid entries (sample data)" loading="lazy">
+      </picture>
+      <figcaption>Paid Detail, paid and unpaid</figcaption>
+    </figure>
+        <figure class="phone">
+      <picture>
+        <source type="image/webp" srcset="assets/shots/paid-detail-earlier.webp">
+        <img src="assets/shots/paid-detail-earlier.jpg" width="390" height="844" alt="Paid Detail entries from earlier months of the year (sample data)" loading="lazy">
+      </picture>
+      <figcaption>Paid Detail, earlier months</figcaption>
+    </figure>
+        <figure class="phone">
+      <picture>
+        <source type="image/webp" srcset="assets/shots/paid-detail-analysis.webp">
+        <img src="assets/shots/paid-detail-analysis.jpg" width="390" height="844" alt="Paid Detail analysis with details by month, paid versus unpaid (sample data)" loading="lazy">
+      </picture>
+      <figcaption>Paid Detail analysis</figcaption>
+    </figure>
+      </div>
+      <h3 class="shot-group">Pay and map</h3>
+      <div class="phones shot-row" aria-label="Pay and map screenshots with sample data">
+        <figure class="phone">
+      <picture>
+        <source type="image/webp" srcset="assets/shots/paydays.webp">
+        <img src="assets/shots/paydays.jpg" width="390" height="844" alt="Payday list for the year with overtime for each pay period (sample data)" loading="lazy">
+      </picture>
+      <figcaption>Paydays through the year</figcaption>
+    </figure>
+        <figure class="phone">
+      <picture>
+        <source type="image/webp" srcset="assets/shots/map-boundaries.webp">
+        <img src="assets/shots/map-boundaries.jpg" width="390" height="844" alt="Map showing precinct boundaries only" loading="lazy">
+      </picture>
+      <figcaption>Map: precinct boundaries</figcaption>
+    </figure>
+        <figure class="phone">
+      <picture>
+        <source type="image/webp" srcset="assets/shots/map-locations.webp">
+        <img src="assets/shots/map-locations.jpg" width="390" height="844" alt="Map showing precinct boundaries and precinct locations only" loading="lazy">
+      </picture>
+      <figcaption>Map: precinct locations</figcaption>
+    </figure>
+      </div>
+      <p class="caption">Screenshots show sample data only, not a real person’s schedule, pay or Paid Detail. The map shows precinct boundaries and locations only.</p>
     </section>
 
     <section class="section" aria-labelledby="features-heading">
@@ -168,8 +317,8 @@
           <p>Upcoming pay dates, pay periods, and estimates so you can plan around the cycle.</p>
         </article>
         <article class="card">
-          <h3>Detail work and overtime</h3>
-          <p>Log overtime and paid-detail entries, hours, and amounts alongside your schedule.</p>
+          <h3>Overtime and Paid Detail</h3>
+          <p>Log overtime and Paid Detail entries, hours, and amounts alongside your schedule, and see paid and unpaid totals for the whole year.</p>
         </article>
         <article class="card">
           <h3>Team calendars</h3>

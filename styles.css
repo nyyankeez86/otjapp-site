@@ -55,6 +55,7 @@ main{padding:28px 0 56px}
 .phone figcaption{color:#d7deea;font-size:12px;font-weight:600;text-align:center;padding:8px 4px 2px}
 .hero-phone{display:none}
 .shot-section{display:none}
+.shot-group{margin:24px 0 4px;font-size:1.05rem;color:var(--navy)}
 .section{margin:40px 0 0}
 .section h2{font-size:1.4rem;margin:0 0 16px}
 .features{display:grid;gap:12px;grid-template-columns:1fr}
@@ -101,7 +102,7 @@ code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:4px}
   .hero .phones{display:none}
   .features{grid-template-columns:1fr 1fr}
   .pricing{grid-template-columns:1fr 1fr}
-  .shot-row{overflow:visible;justify-content:center;padding:8px 0 0;gap:24px}
+  .shot-row{overflow:visible;flex-wrap:wrap;justify-content:center;padding:8px 0 0;gap:24px}
   .shot-row .phone{flex-basis:220px}
 }
 @media (min-width:960px){
