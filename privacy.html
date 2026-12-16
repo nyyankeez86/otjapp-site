@@ -42,8 +42,8 @@
     <p class="meta">Last updated: December 14, 2026</p>
 
     <p>This Privacy Policy describes how On The Job (“the app,” “we”) handles information when you use the On The Job web app and the iOS and Android apps that use the same services. It is based on the current product, including its cloud database rules, and on Map and Directory features that may use location (for example to sort nearby fuel sites or to show your current sector).</p>
-    <p>On The Job is a scheduling, overtime, Paid Detail and reference tool for invited New York City police department members. It is currently invite-only (beta). A request to use the app is reviewed by an app administrator before an account is approved.</p>
-    <p>On The Job is an independent app. It is not affiliated with, endorsed by, or an official product of the NYPD or the City of New York. Public reference data comes from published official sources.</p>
+    <p>On The Job is a scheduling, overtime, Paid Detail and reference tool for invited law enforcement agency members. It is currently invite-only (beta). A request to use the app is reviewed by an app administrator before an account is approved.</p>
+    <p>On The Job is an independent app. It is not affiliated with, endorsed by, or an official product of any law enforcement agency or any government or municipality. Public reference data comes from published official sources.</p>
     <p>This is a product description, not legal advice.</p>
 
     <div class="glance">
@@ -142,7 +142,7 @@
     <p>It may use location only when you use a feature that needs it, and only after the device permission prompt:</p>
     <ul>
       <li><strong>Nearest fuel</strong> (Map fuel list). If you choose “Use my location,” the device location is used on the device only to sort fuel sites by straight-line distance. It is not saved. If you instead pick a precinct, the app uses that precinct’s map point. If you type an address, that address is sent to NYC GeoSearch (NYC Department of City Planning) to get a point, and that point is also kept only in memory to sort the list.</li>
-      <li><strong>My sector</strong> (Map). If you tap “My sector,” the device location is used once, in memory only, to identify which official NYPD sector you are in. Those coordinates are not stored, not synced, and not written to your account.</li>
+      <li><strong>My sector</strong> (Map). If you tap “My sector,” the device location is used once, in memory only, to identify which official precinct sector you are in. Those coordinates are not stored, not synced, and not written to your account.</li>
       <li><strong>Travel time estimates</strong>. If you have added your own Google Maps key, the app may use your current location — or, if location is unavailable, the home address saved in your profile — as a starting point and send it to Google’s Distance Matrix service to estimate arrival time. The app does not store those coordinates.</li>
     </ul>
     <p>When you view the map, OpenStreetMap’s tile service receives requests for the map tiles of the area you look at. If you tap Google Maps, Apple Maps, or Waze, you leave the app, and that service receives the destination you chose under its own policy.</p>
@@ -163,14 +163,14 @@
         <tr><td><strong>Photon</strong> (photon.komoot.io, OpenStreetMap data)</td><td>Helps with address suggestions outside New York City.</td></tr>
         <tr><td><strong>Google Maps Platform</strong></td><td>Only if you paste your own Maps key: travel-time estimates and some address suggestions.</td></tr>
         <tr><td><strong>OpenStreetMap</strong></td><td>Map tiles when you open the map.</td></tr>
-        <tr><td><strong>NYC Open Data</strong></td><td>Public map reference data: Police Precincts (y76i-bdw7) and NYPD Sectors (5rqd-h5ci), published by the NYPD. The app downloads sector boundaries only after you turn Sector boundaries on, and it may cache that public file on the device like other map data.</td></tr>
+        <tr><td><strong>NYC Open Data</strong></td><td>Public map reference data: Police Precincts (y76i-bdw7) and precinct sectors (5rqd-h5ci), published by the city. The app downloads sector boundaries only after you turn Sector boundaries on, and it may cache that public file on the device like other map data.</td></tr>
         <tr><td><strong>jsDelivr</strong></td><td>Delivers the on-device screenshot-reader and (if you capture a suggestion) the screen-capture library.</td></tr>
         <tr><td><strong>Google Calendar, Apple Calendar, or another calendar app</strong></td><td>Only if you subscribe your private feed or download an event.</td></tr>
         <tr><td><strong>Google Maps, Apple Maps, or Waze</strong></td><td>Only if you open one of those apps for directions.</td></tr>
         <tr><td><strong>The device’s push service</strong>, and <strong>APNs</strong> or <strong>FCM</strong> if push is enabled in a store app</td><td>Delivers notifications you enabled.</td></tr>
       </tbody>
     </table>
-    <p>Public reference data in the app (department directory entries, official precinct boundaries, official NYPD sector boundaries, and the department fuel list) comes from official or publisher-supplied sources. That data is not collected from your account.</p>
+    <p>Public reference data in the app (department directory entries, official precinct boundaries, and official precinct sector boundaries) comes from official or publisher-supplied sources. That data is not collected from your account.</p>
 
     <h3>Verified contact list</h3>
     <p>If an app administrator has verified your account for the restricted department contact list, the app can load that list from our database after you sign in. The list is not bundled into the app files, is not cached by the service worker, and is not kept as a file on the device. It is fetched when you open it and is shown only to members the administrator has approved. Other signed-in users see a locked “request verified access” screen. The list is official unit contact information (no individual officer names). The related PDF, if provided, is stored in a private bucket and is opened through a short-lived link; it is also not cached by the service worker.</p>
@@ -222,7 +222,7 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p class="disclaimer">On The Job is an independent app. It is not affiliated with, endorsed by, or an official product of the NYPD or the City of New York. Public reference data comes from published official sources.</p>
+    <p class="disclaimer">On The Job is an independent app. It is not affiliated with, endorsed by, or an official product of any law enforcement agency or any government or municipality. Public reference data comes from published official sources.</p>
     <nav class="foot-nav" aria-label="Footer">
       <a href="index.html">Home</a>
       <a href="privacy.html">Privacy</a>
