@@ -133,3 +133,30 @@ code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:4px}
 @media (min-width:720px){
   .tf-card .btn{width:auto}
 }
+
+/* Instagram: "Follow On The Job on Instagram" card (home) and footer link (all pages) */
+.ig-glyph{flex:none;display:block}
+.ig-card{display:grid;gap:24px;justify-items:center;text-align:center;background:var(--navy);color:#fff;border-radius:20px;padding:24px;box-shadow:0 16px 40px rgba(11,31,58,.22);overflow:hidden}
+.ig-qr{display:block;width:min(260px,100%);border-radius:18px;line-height:0;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+.ig-qr img{display:block;width:100%;height:auto;border-radius:18px}
+.ig-qr:focus-visible,.ig-btn:focus-visible,.foot-ig:focus-visible{outline:3px solid #93c5fd;outline-offset:3px}
+.ig-copy{min-width:0;max-width:34rem}
+.ig-kicker{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;font-size:.9rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#d7deea}
+.ig-kicker .ig-glyph{width:20px;height:20px}
+.ig-copy h2{margin:0 0 10px;font-size:clamp(1.4rem,4vw,1.8rem);line-height:1.2;color:#fff}
+.ig-copy p:not(.ig-kicker){margin:0 0 20px;color:#d7deea}
+.ig-copy strong{color:#fff}
+.ig-btn{gap:10px;background:#fff;border-color:#fff;color:var(--navy);max-width:100%;min-height:48px;padding-top:10px;padding-bottom:10px}
+.ig-btn:hover{background:#e6ebf4;border-color:#e6ebf4}
+.ig-btn .ig-glyph{width:22px;height:22px}
+/* Footer links: one shared row height and center axis, equal gaps */
+.foot-nav{align-items:center;gap:4px 20px}
+.foot-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:40px}
+.site-footer a.foot-ig{gap:8px;padding:6px 14px;border:1px solid rgba(255,255,255,.35);border-radius:999px;text-decoration:none;font-weight:600;line-height:1.2}
+.site-footer a.foot-ig:hover{background:var(--navy2);border-color:#fff}
+.foot-ig .ig-glyph{width:20px;height:20px}
+@media (min-width:720px){
+  /* QR + text as one group, centered in the card so left and right space match */
+  .ig-card{grid-template-columns:280px minmax(0,34rem);justify-content:center;gap:48px;align-items:center;justify-items:start;text-align:left;padding:40px}
+  .ig-qr{width:280px}
+}
