@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var APPLE_URL = 'https://apps.apple.com/us/app/testflight/id899247664';
-  var ANDROID_URL = 'https://play.google.com/apps/testing/com.onthejobapps.app';
+  var ANDROID_URL = 'https://play.google.com/apps/internaltest/4699884050681534966';
   var REQUEST_URL = 'index.html#testflight-request';
 
   function platform() {
