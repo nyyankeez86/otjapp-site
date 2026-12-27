@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tutorials — On The Job</title>
+  <meta name="description" content="Watch short step-by-step tutorial videos and quick reference guides for On The Job: schedule setup, RDOs, Overtime, DB OT, Paid Detail, Home Screen Widgets, App-Icon Quick Actions, and One-Tap Undo.">
+  <meta name="theme-color" content="#0b1f3a">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://otjapp.com/tutorials.html">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tutorials — On The Job">
+  <meta property="og:description" content="Short walkthrough videos and quick reference guides for On The Job.">
+  <meta property="og:url" content="https://otjapp.com/tutorials.html">
+  <meta property="og:image" content="https://otjapp.com/assets/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="styles.css?v=ig2">
+  <style>
+    .tut-hero{background:linear-gradient(135deg,#0b1f3a 0%,#16345f 100%);color:#fff;border-radius:20px;padding:28px 22px;box-shadow:0 16px 40px rgba(11,31,58,.18);margin-bottom:28px}
+    .tut-kicker{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#dbeafe;margin:0 0 12px}
+    .tut-hero h1{margin:0 0 10px;font-size:clamp(1.85rem,5vw,2.6rem);line-height:1.14;letter-spacing:-.02em;color:#fff}
+    .tut-hero .lede{margin:0 0 20px;color:#dbeafe;font-size:1.05rem;max-width:44rem}
+    .tut-controls{display:flex;flex-direction:column;gap:14px}
+    .tut-search-wrap{position:relative;max-width:30rem;width:100%}
+    .tut-search-wrap label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .tut-search{width:100%;min-height:48px;padding:10px 44px 10px 16px;border-radius:12px;border:1.5px solid rgba(255,255,255,.32);background:#fff;color:#0f172a;font:inherit;font-size:16px}
+    .tut-search::placeholder{color:#4b5a70}
+    .tut-search:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+    .tut-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#334155;font-size:20px;font-weight:700;width:36px;height:36px;border-radius:8px;cursor:pointer;display:none;align-items:center;justify-content:center}
+    .tut-clear.show{display:inline-flex}
+    .tut-clear:hover{background:#e2e8f0;color:#0f172a}
+    .tut-pills{display:flex;flex-wrap:wrap;gap:8px}
+    .tut-pill{border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:.92rem;font-weight:700;padding:8px 14px;border-radius:999px;min-height:40px;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}
+    .tut-pill:hover,.tut-pill:focus-visible{background:rgba(255,255,255,.2);border-color:#fff;outline:none}
+    .tut-pill[aria-pressed="true"]{background:#fff;color:#0b1f3a;border-color:#fff}
+    .tut-status{margin:0 0 16px;font-size:.95rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+    .tut-reset-btn{border:1px solid var(--line);background:#fff;color:var(--navy);font:inherit;font-size:.88rem;font-weight:700;padding:6px 12px;border-radius:8px;cursor:pointer}
+    .tut-reset-btn:hover{background:var(--soft)}
+    .tut-grid{display:grid;grid-template-columns:1fr;gap:22px}
+    @media (min-width:820px){
+      .tut-hero{padding:36px 36px 32px}
+      .tut-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+    }
+    .tut-card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 4px 18px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .tut-card[hidden]{display:none}
+    .tut-media{position:relative;background:#071428;padding:18px 18px 14px;display:flex;justify-content:center;align-items:center}
+    .tut-video-wrap{position:relative;width:100%;max-width:290px;aspect-ratio:9 / 16;border-radius:16px;overflow:hidden;background:#050b16;box-shadow:0 12px 30px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.16)}
+    .tut-video-wrap video{display:block;width:100%;height:100%;object-fit:cover;background:#050b16}
+    .tut-dur{position:absolute;top:12px;right:12px;padding:4px 10px;border-radius:999px;background:rgba(11,31,58,.9);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.02em;pointer-events:none}
+    .tut-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+    .tut-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .tut-tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;background:#e8eef9;color:#0b1f3a;font-size:.8rem;font-weight:700}
+    .tut-num{font-size:.82rem;font-weight:700;color:var(--muted)}
+    .tut-card h2{margin:0;font-size:1.22rem;line-height:1.25;color:var(--ink)}
+    .tut-desc{margin:0;color:var(--muted);font-size:.95rem;line-height:1.5}
+    .tut-steps{margin-top:auto;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:0}
+    .tut-steps summary{list-style:none;cursor:pointer;padding:11px 14px;font-weight:700;font-size:.92rem;color:var(--navy);display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .tut-steps summary::-webkit-details-marker{display:none}
+    .tut-steps summary::after{content:"Show steps";font-size:.82rem;font-weight:700;color:var(--accent)}
+    .tut-steps[open] summary::after{content:"Hide steps"}
+    .tut-steps ol{margin:0;padding:0 16px 14px 32px;color:var(--ink);font-size:.92rem;line-height:1.55}
+    .tut-steps li{margin:6px 0}
+    .tut-steps code{background:#e2e8f0;color:#0f172a;padding:1px 6px;border-radius:5px;font-size:.86em;font-weight:600}
+    .ref-section{margin-top:44px}
+    .ref-head{margin:0 0 8px;font-size:1.5rem;color:var(--ink)}
+    .ref-intro{margin:0 0 18px;color:var(--muted);font-size:.98rem;max-width:44rem}
+    .ref-grid{display:grid;grid-template-columns:1fr;gap:14px}
+    @media (min-width:720px){
+      .ref-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    }
+    .ref-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+    .ref-card[hidden]{display:none}
+    .ref-card .tut-tag{margin-bottom:8px}
+    .ref-card h3{margin:0 0 8px;font-size:1.08rem;color:var(--ink)}
+    .ref-card p{margin:0;color:var(--muted);font-size:.94rem;line-height:1.55}
+    .ref-card strong{color:var(--ink)}
+    .tut-empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:28px 20px;text-align:center;color:var(--muted)}
+    .tut-empty[hidden]{display:none}
+    .tut-empty h3{margin:0 0 6px;color:var(--ink)}
+    .tut-cta{margin-top:40px;background:var(--navy);color:#fff;border-radius:18px;padding:24px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+    .tut-cta h2{margin:0 0 4px;font-size:1.3rem;color:#fff}
+    .tut-cta p{margin:0;color:#dbeafe;font-size:.95rem}
+    .tut-cta .actions{margin:0}
+    .tut-cta .btn.primary{background:#fff;color:var(--navy);border-color:#fff}
+    .tut-cta .btn.primary:hover{background:#e2e8f0;border-color:#e2e8f0}
+    .tut-cta .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+    .tut-cta .btn.ghost:hover{background:var(--navy2);border-color:#fff}
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/icon-192.png" width="40" height="40" alt="">
+      <span>On The Job</span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="tutorials.html" aria-current="page">Tutorials</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="support.html">Support</a>
+      <a href="delete-account.html">Delete account</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="tut-hero" aria-labelledby="tut-heading">
+      <p class="tut-kicker">Video Walkthroughs &amp; Quick Guides</p>
+      <h1 id="tut-heading">On The Job Tutorials</h1>
+      <p class="lede">Short, mobile-friendly walkthroughs covering your RDO calendar, 24-hour tours, Overtime &amp; DB OT, Paid Detail, Home Screen Widgets, App-Icon Quick Actions, and One-Tap Undo.</p>
+      <div class="tut-controls">
+        <div class="tut-search-wrap">
+          <label for="tutSearch">Search tutorials and guides</label>
+          <input id="tutSearch" class="tut-search" type="search" placeholder="Search tutorials (e.g. RDO, DB OT, widgets, undo, sync)…" autocomplete="off">
+          <button id="tutClear" class="tut-clear" type="button" aria-label="Clear search">&times;</button>
+        </div>
+        <div class="tut-pills" role="group" aria-label="Filter by topic">
+          <button type="button" class="tut-pill" data-topic="all" aria-pressed="true">All</button>
+          <button type="button" class="tut-pill" data-topic="schedule" aria-pressed="false">Schedule</button>
+          <button type="button" class="tut-pill" data-topic="overtime" aria-pressed="false">Overtime &amp; Paid Detail</button>
+          <button type="button" class="tut-pill" data-topic="widgets" aria-pressed="false">Widgets &amp; Shortcuts</button>
+          <button type="button" class="tut-pill" data-topic="recovery" aria-pressed="false">Recovery &amp; Sync</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="tut-status" aria-live="polite">
+      <span id="tutCount">Showing all 4 video walkthroughs and 5 quick reference guides</span>
+      <button id="tutReset" class="tut-reset-btn" type="button" hidden>Reset filters</button>
+    </div>
+
+    <section aria-labelledby="videos-heading">
+      <h2 id="videos-heading" style="margin:0 0 16px;font-size:1.5rem">Featured Walkthrough Videos</h2>
+      <div class="tut-grid" id="videoGrid">
+
+        <article class="tut-card" data-topic="schedule" data-keywords="schedule tours rdo calendar monthly 1600 X 0015 dark mode light mode appearance squads charts">
+          <div class="tut-media">
+            <div class="tut-video-wrap">
+              <video controls playsinline preload="metadata" poster="tutorials/posters/01-schedule-setup.png" aria-label="Tutorial 1: Schedule, Tours and RDOs video walkthrough">
+                <source src="tutorials/videos/01-schedule-setup.mp4" type="video/mp4">
+              </video>
+              <span class="tut-dur">0:18</span>
+            </div>
+          </div>
+          <div class="tut-body">
+            <div class="tut-meta">
+              <span class="tut-tag">Schedule</span>
+              <span class="tut-num">Tutorial 01</span>
+            </div>
+            <h2>Schedule, Tours &amp; RDOs</h2>
+            <p class="tut-desc">Navigate your monthly calendar with RDOs and paydays highlighted, inspect a <strong>1600 X 0015</strong> tour entry, peek at other squad charts, and switch between Light and Dark mode.</p>
+            <details class="tut-steps">
+              <summary>Step-by-step walkthrough</summary>
+              <ol>
+                <li>Open the <strong>Calendar</strong> tab to view your monthly grid with RDOs, paydays, and saved day indicators highlighted.</li>
+                <li>Tap any date (such as a <code>1600 X 0015</code> tour day) to inspect or edit tour times, overtime, leave, or notes.</li>
+                <li>Use <strong>Other charts</strong> or the month view menu to check another squad’s schedule without changing yours.</li>
+                <li>Open <strong>Menu &rarr; Appearance</strong> anytime to toggle between <strong>Light</strong>, <strong>Dark</strong>, or <strong>System</strong> mode.</li>
+              </ol>
+            </details>
+          </div>
+        </article>
+
+        <article class="tut-card" data-topic="overtime" data-keywords="overtime paid detail cash ot time ot db ot detective bureau log overtime hours hh:mm 12:30 8:00 26:00">
+          <div class="tut-media">
+            <div class="tut-video-wrap">
+              <video controls playsinline preload="metadata" poster="tutorials/posters/02-overtime-paid-detail.png" aria-label="Tutorial 2: Logging Overtime and Paid Detail video walkthrough">
+                <source src="tutorials/videos/02-overtime-paid-detail.mp4" type="video/mp4">
+              </video>
+              <span class="tut-dur">0:19</span>
+            </div>
+          </div>
+          <div class="tut-body">
+            <div class="tut-meta">
+              <span class="tut-tag">Overtime &amp; Paid Detail</span>
+              <span class="tut-num">Tutorial 02</span>
+            </div>
+            <h2>Logging Overtime &amp; Paid Detail</h2>
+            <p class="tut-desc">Log Cash OT, Time OT, and <strong>DB OT</strong> using 24-hour <code>HH:MM</code> clock entries, then review live monthly Cash OT, Time OT, and Paid Detail totals.</p>
+            <details class="tut-steps">
+              <summary>Step-by-step walkthrough</summary>
+              <ol>
+                <li>Tap the <strong>Overtime &amp; Pay</strong> tab to view your monthly Cash OT, Time OT, and combined totals (formatted in <code>HH:MM</code>).</li>
+                <li>Tap <strong>+ Log overtime</strong> and choose <strong>Today</strong>, <strong>Yesterday</strong>, or any calendar date.</li>
+                <li>Enter your start and end times in 24-hour <code>HH:MM</code> format (for example, <code>16:00</code> to <code>20:30</code>), select <strong>Cash</strong> or <strong>Time</strong>, tag <strong>DB OT</strong> if applicable, and tap <strong>Save</strong>.</li>
+                <li>Your monthly Cash OT and Time OT totals update immediately, and the <strong>Paid Detail</strong> tab keeps your monthly detail hours (such as <code>26:00</code>) and earnings organized alongside them.</li>
+              </ol>
+            </details>
+          </div>
+        </article>
+
+        <article class="tut-card" data-topic="widgets" data-keywords="widgets home screen quick actions long press icon summary countdown ring payday rdo retirement large 4x4 medium 4x2">
+          <div class="tut-media">
+            <div class="tut-video-wrap">
+              <video controls playsinline preload="metadata" poster="tutorials/posters/03-widgets-quick-actions.png" aria-label="Tutorial 3: Home Screen Widgets and App-Icon Quick Actions video walkthrough">
+                <source src="tutorials/videos/03-widgets-quick-actions.mp4" type="video/mp4">
+              </video>
+              <span class="tut-dur">0:21</span>
+            </div>
+          </div>
+          <div class="tut-body">
+            <div class="tut-meta">
+              <span class="tut-tag">Widgets &amp; Shortcuts</span>
+              <span class="tut-num">Tutorial 03</span>
+            </div>
+            <h2>Home Screen Widgets &amp; App-Icon Quick Actions</h2>
+            <p class="tut-desc">Preview and customize Large (4&times;4) and Medium (4&times;2) Home Screen widgets, pick your countdown ring, and long-press the app icon for a live Overtime Summary.</p>
+            <details class="tut-steps">
+              <summary>Step-by-step walkthrough</summary>
+              <ol>
+                <li>Open <strong>Menu &rarr; Home Screen Widgets</strong> to see live previews before adding them to your phone.</li>
+                <li>Switch between <strong>Large (4&times;4)</strong> monthly RDO calendar and <strong>Medium (4&times;2)</strong> dashboard views.</li>
+                <li>Choose what the countdown ring tracks: <strong>Payday</strong>, <strong>Next RDO</strong>, or <strong>Retirement</strong>.</li>
+                <li>Long-press the On The Job icon on your iPhone or Android Home Screen to see 4 live rows: <strong>OT This Month</strong> (<code>Cash 12:30 &middot; Time 8:00</code>), <strong>Paid Detail</strong> (<code>26:00 this month</code>), <strong>+ Log Overtime</strong>, and <strong>Next RDO</strong>.</li>
+              </ol>
+            </details>
+          </div>
+        </article>
+
+        <article class="tut-card" data-topic="recovery" data-keywords="undo recently deleted recovery restore swipe delete 9 second toast 30 days trash page 54">
+          <div class="tut-media">
+            <div class="tut-video-wrap">
+              <video controls playsinline preload="metadata" poster="tutorials/posters/04-undo-recently-deleted.png" aria-label="Tutorial 4: One-Tap Undo and Recently Deleted Recovery video walkthrough">
+                <source src="tutorials/videos/04-undo-recently-deleted.mp4" type="video/mp4">
+              </video>
+              <span class="tut-dur">0:16</span>
+            </div>
+          </div>
+          <div class="tut-body">
+            <div class="tut-meta">
+              <span class="tut-tag">Recovery &amp; Sync</span>
+              <span class="tut-num">Tutorial 04</span>
+            </div>
+            <h2>One-Tap Undo &amp; Recently Deleted Recovery</h2>
+            <p class="tut-desc">Delete entries with confidence: catch accidental deletes right away with the 9-second Undo bar, or restore any entry for up to 30 days from Recently Deleted.</p>
+            <details class="tut-steps">
+              <summary>Step-by-step walkthrough</summary>
+              <ol>
+                <li>Swipe left on any Overtime, Paid Detail, or day entry and tap <strong>Delete</strong> to remove it.</li>
+                <li>A <strong>9-second Undo bar</strong> appears immediately at the bottom of the screen — tap <strong>Undo</strong> to put the entry right back.</li>
+                <li>Need to recover something later? Tap <strong>Recently Deleted</strong> in Overtime or open <strong>Menu &rarr; Recently Deleted</strong>.</li>
+                <li>Deleted entries remain safely stored for <strong>30 days</strong> with a countdown badge — tap <strong>Restore</strong> to recover an entry in one tap.</li>
+              </ol>
+            </details>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="ref-section" aria-labelledby="ref-heading">
+      <h2 id="ref-heading" class="ref-head">Quick Reference Guide</h2>
+      <p class="ref-intro">Handy tips for calendar feeds, manual Leave Balances, swipe-to-refresh preferences, Dark Mode, and offline reliability.</p>
+      <div class="ref-grid" id="refGrid">
+
+        <article class="ref-card" data-topic="recovery" data-keywords="calendar feed sync ics apple calendar google calendar subscribe rdo schedule">
+          <span class="tut-tag">Recovery &amp; Sync</span>
+          <h3>Calendar Feed Sync</h3>
+          <p>Export or subscribe to your On The Job schedule from Apple Calendar or Google Calendar so your RDOs, paydays, and 4-digit tour ranges (like <strong>1600 X 0015</strong>) stay visible right beside personal events.</p>
+        </article>
+
+        <article class="ref-card" data-topic="schedule" data-keywords="leave balances manual vacation comp chart time sick hours user entered">
+          <span class="tut-tag">Schedule</span>
+          <h3>Manual Leave Balances</h3>
+          <p>Leave Balances use <strong>only the numbers you explicitly enter</strong>. On The Job never estimates, auto-accrues, or invents leave balances or deductions — you stay in complete control of every balance you track.</p>
+        </article>
+
+        <article class="ref-card" data-topic="recovery" data-keywords="pull to refresh elastic bounce swipe down top of page sync setting">
+          <span class="tut-tag">Recovery &amp; Sync</span>
+          <h3>Pull-to-Refresh vs. Elastic Bounce</h3>
+          <p>In Settings, choose what happens when you reach the top of a page and swipe down again: keep the classic <strong>elastic bounce</strong> effect, or enable <strong>Pull to Refresh</strong> to reload the current page and sync additional data.</p>
+        </article>
+
+        <article class="ref-card" data-topic="schedule" data-keywords="dark mode light mode contrast visibility appearance night shift">
+          <span class="tut-tag">Schedule</span>
+          <h3>Dark Mode &amp; High Contrast</h3>
+          <p>Built for late tours and low-light cabins. Switch between <strong>Light</strong>, <strong>Dark</strong>, or <strong>System</strong> under <strong>Menu &rarr; Appearance</strong> — every input, label, badge, and saved entry is checked for crisp readability in Dark Mode.</p>
+        </article>
+
+        <article class="ref-card" data-topic="recovery" data-keywords="offline mode no signal subway basement local cache sync automatic">
+          <span class="tut-tag">Recovery &amp; Sync</span>
+          <h3>Offline Mode</h3>
+          <p>Your schedule, RDO chart, overtime log, and Paid Detail records stay available even without cell service. Log new entries in <code>HH:MM</code> format offline, and your changes sync automatically once you are back online.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <div id="tutEmpty" class="tut-empty" hidden>
+      <h3>No matching tutorials or guides</h3>
+      <p>Try a different keyword (like <strong>RDO</strong>, <strong>DB OT</strong>, <strong>widgets</strong>, or <strong>undo</strong>) or reset your topic filter.</p>
+    </div>
+
+    <section class="tut-cta" aria-labelledby="cta-heading">
+      <div>
+        <h2 id="cta-heading">Ready to try it in On The Job?</h2>
+        <p>Open the app on your phone or visit Support if you have a question or feature request.</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://nyyankeez86.github.io/FINEST-HQ/">Open the app</a>
+        <a class="btn ghost" href="support.html">Get support</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">On The Job is an independent app. It is not affiliated with, endorsed by, or an official product of any law enforcement agency or any government or municipality. Public reference data comes from published official sources.</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="tutorials.html" aria-current="page">Tutorials</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="support.html">Support</a>
+      <a href="delete-account.html">Delete account</a>
+      <a href="https://nyyankeez86.github.io/FINEST-HQ/">Open the app</a>
+      <a class="foot-ig" href="https://www.instagram.com/otj.app?gwpx=MTFieGRmbmd1Zm5zaw%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer"><svg class="ig-glyph" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="currentColor"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span>Instagram <span class="foot-ig-handle">@otj.app</span></span></a>
+    </nav>
+    <p class="legal">This site has no advertising or analytics trackers. The app icon is the official On The Job artwork.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var topic = "all";
+  var searchEl = document.getElementById("tutSearch");
+  var clearEl = document.getElementById("tutClear");
+  var resetEl = document.getElementById("tutReset");
+  var countEl = document.getElementById("tutCount");
+  var emptyEl = document.getElementById("tutEmpty");
+  var pills = Array.prototype.slice.call(document.querySelectorAll(".tut-pill"));
+  var videoCards = Array.prototype.slice.call(document.querySelectorAll("#videoGrid .tut-card"));
+  var refCards = Array.prototype.slice.call(document.querySelectorAll("#refGrid .ref-card"));
+
+  function matches(el, q) {
+    var tOk = (topic === "all") || (el.getAttribute("data-topic") === topic);
+    if (!tOk) return false;
+    if (!q) return true;
+    var hay = (el.textContent + " " + (el.getAttribute("data-keywords") || "")).toLowerCase();
+    return q.split(/\s+/).every(function (w) { return !w || hay.indexOf(w) !== -1; });
+  }
+
+  function applyFilter() {
+    var q = (searchEl.value || "").trim().toLowerCase();
+    clearEl.classList.toggle("show", q.length > 0);
+    var vShown = 0, rShown = 0;
+    videoCards.forEach(function (c) {
+      var ok = matches(c, q);
+      c.hidden = !ok;
+      if (ok) vShown++;
+    });
+    refCards.forEach(function (c) {
+      var ok = matches(c, q);
+      c.hidden = !ok;
+      if (ok) rShown++;
+    });
+    var filtered = (topic !== "all") || q.length > 0;
+    resetEl.hidden = !filtered;
+    emptyEl.hidden = (vShown + rShown) > 0;
+    if (!filtered) {
+      countEl.textContent = "Showing all " + vShown + " video walkthroughs and " + rShown + " quick reference guides";
+    } else {
+      countEl.textContent = "Showing " + vShown + " video" + (vShown === 1 ? "" : "s") + " and " + rShown + " guide" + (rShown === 1 ? "" : "s");
+    }
+  }
+
+  pills.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      topic = btn.getAttribute("data-topic") || "all";
+      pills.forEach(function (p) { p.setAttribute("aria-pressed", p === btn ? "true" : "false"); });
+      applyFilter();
+    });
+  });
+
+  searchEl.addEventListener("input", applyFilter);
+  clearEl.addEventListener("click", function () { searchEl.value = ""; searchEl.focus(); applyFilter(); });
+  resetEl.addEventListener("click", function () {
+    topic = "all";
+    searchEl.value = "";
+    pills.forEach(function (p) { p.setAttribute("aria-pressed", p.getAttribute("data-topic") === "all" ? "true" : "false"); });
+    applyFilter();
+  });
+
+  // Pause other videos when one starts playing
+  var vids = Array.prototype.slice.call(document.querySelectorAll("#videoGrid video"));
+  vids.forEach(function (v) {
+    v.addEventListener("play", function () {
+      vids.forEach(function (other) { if (other !== v && !other.paused) other.pause(); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
