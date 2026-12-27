@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tutorials — On The Job</title>
-  <meta name="description" content="Watch short step-by-step tutorial videos and quick reference guides for On The Job: schedule setup, RDOs, Overtime, DB OT, Paid Detail, Home Screen Widgets, App-Icon Quick Actions, and One-Tap Undo.">
+  <meta name="description" content="Watch short step-by-step tutorial videos and quick reference guides for On The Job: generating a DB OT slip, marking Overtime and Paid Detail paid, Overtime, Paid Detail, Home Screen Widgets, App-Icon Quick Actions, and One-Tap Undo.">
   <meta name="theme-color" content="#0b1f3a">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://otjapp.com/tutorials.html">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
@@ -88,6 +88,38 @@
     .tut-cta .btn.primary:hover{background:#e2e8f0;border-color:#e2e8f0}
     .tut-cta .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
     .tut-cta .btn.ghost:hover{background:var(--navy2);border-color:#fff}
+
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg:#07111f;
+        --card:#0f1c30;
+        --ink:#f1f5f9;
+        --muted:#c5d0e0;
+        --line:#3d5270;
+        --accent:#93c5fd;
+        --soft:#13243c;
+        color-scheme:dark;
+      }
+      html,body{background:var(--bg);color:var(--ink)}
+      .site-header{background:#06101d;border-bottom:1px solid #2a4060}
+      .site-nav a[aria-current="page"]{background:#e8eef9;color:#0b1f3a}
+      .tut-card,.ref-card,.tut-empty{background:var(--card);border-color:var(--line);box-shadow:0 4px 18px rgba(0,0,0,.35)}
+      .tut-card h2,.ref-card h3,.ref-head,.tut-empty h3,.ref-card strong,.tut-desc strong,.tut-steps li strong{color:#f8fafc}
+      .tut-desc,.ref-card p,.ref-intro,.tut-status,.tut-num,.tut-empty{color:#d5deea}
+      .tut-tag{background:#1d3b66;color:#e8f1ff}
+      .tut-steps{background:#0c192b;border-color:#3d5270}
+      .tut-steps summary{color:#e8f1ff}
+      .tut-steps summary::after{color:#93c5fd}
+      .tut-steps ol{color:#e8eef7}
+      .tut-steps code,.ref-card code{background:#1e3354;color:#f8fafc}
+      .tut-reset-btn{background:#13243c;color:#e8f1ff;border-color:#4b6588}
+      .tut-reset-btn:hover{background:#1d3b66}
+      .tut-search{background:#fff;color:#0f172a}
+      .site-footer{background:#06101d;color:#d5deea;border-top:1px solid #2a4060}
+      .site-footer a{color:#bfdbfe}
+      .tut-cta{background:#0d2342;border:1px solid #3d5270}
+      a{color:#93c5fd}
+    }
   </style>
 </head>
 <body>
@@ -113,7 +145,7 @@
     <section class="tut-hero" aria-labelledby="tut-heading">
       <p class="tut-kicker">Video Walkthroughs &amp; Quick Guides</p>
       <h1 id="tut-heading">On The Job Tutorials</h1>
-      <p class="lede">Short, mobile-friendly walkthroughs covering your RDO calendar, 24-hour tours, Overtime &amp; DB OT, Paid Detail, Home Screen Widgets, App-Icon Quick Actions, and One-Tap Undo.</p>
+      <p class="lede">Short, mobile-friendly walkthroughs covering generating a DB OT slip, marking Overtime &amp; Paid Detail paid, logging Overtime &amp; Paid Detail, Home Screen Widgets, App-Icon Quick Actions, and One-Tap Undo.</p>
       <div class="tut-controls">
         <div class="tut-search-wrap">
           <label for="tutSearch">Search tutorials and guides</label>
@@ -131,7 +163,7 @@
     </section>
 
     <div class="tut-status" aria-live="polite">
-      <span id="tutCount">Showing all 4 video walkthroughs and 5 quick reference guides</span>
+      <span id="tutCount">Showing all 5 video walkthroughs and 5 quick reference guides</span>
       <button id="tutReset" class="tut-reset-btn" type="button" hidden>Reset filters</button>
     </div>
 
@@ -139,29 +171,60 @@
       <h2 id="videos-heading" style="margin:0 0 16px;font-size:1.5rem">Featured Walkthrough Videos</h2>
       <div class="tut-grid" id="videoGrid">
 
-        <article class="tut-card" data-topic="schedule" data-keywords="schedule tours rdo calendar monthly 1600 X 0015 dark mode light mode appearance squads charts">
+        <article class="tut-card" data-topic="overtime" data-keywords="db ot slip detective bureau overtime generate slip ot slip pdf share download back of slip front of slip signed">
           <div class="tut-media">
             <div class="tut-video-wrap">
-              <video controls playsinline preload="metadata" poster="tutorials/posters/01-schedule-setup.png" aria-label="Tutorial 1: Schedule, Tours and RDOs video walkthrough">
-                <source src="tutorials/videos/01-schedule-setup.mp4" type="video/mp4">
+              <video controls playsinline preload="metadata" poster="tutorials/posters/ot-slip-walkthrough.png" aria-label="Tutorial 1: Generate a DB OT Slip video walkthrough">
+                <source src="tutorials/videos/ot-slip-walkthrough.mp4" type="video/mp4">
               </video>
-              <span class="tut-dur">0:18</span>
+              <span class="tut-dur">1:44</span>
             </div>
           </div>
           <div class="tut-body">
             <div class="tut-meta">
-              <span class="tut-tag">Schedule</span>
+              <span class="tut-tag">Overtime &amp; Paid Detail</span>
               <span class="tut-num">Tutorial 01</span>
             </div>
-            <h2>Schedule, Tours &amp; RDOs</h2>
-            <p class="tut-desc">Navigate your monthly calendar with RDOs and paydays highlighted, inspect a <strong>1600 X 0015</strong> tour entry, peek at other squad charts, and switch between Light and Dark mode.</p>
+            <h2>Generate a DB OT Slip</h2>
+            <p class="tut-desc">Log <strong>DB OT</strong> on a tour day, fill in the OT Reason and the Back of Slip, then generate the completed DB OT slip and share or download it.</p>
             <details class="tut-steps">
               <summary>Step-by-step walkthrough</summary>
               <ol>
-                <li>Open the <strong>Calendar</strong> tab to view your monthly grid with RDOs, paydays, and saved day indicators highlighted.</li>
-                <li>Tap any date (such as a <code>1600 X 0015</code> tour day) to inspect or edit tour times, overtime, leave, or notes.</li>
-                <li>Use <strong>Other charts</strong> or the month view menu to check another squad’s schedule without changing yours.</li>
-                <li>Open <strong>Menu &rarr; Appearance</strong> anytime to toggle between <strong>Light</strong>, <strong>Dark</strong>, or <strong>System</strong> mode.</li>
+                <li>Open the tour day on your <strong>Calendar</strong> (for example, Wednesday, Dec 16), tap <strong>Edit this day</strong>, then tap <strong>+ Overtime</strong>. Your tour is already filled in.</li>
+                <li>Change <strong>Time To</strong> to <code>19:30</code>. Cash OT auto-fills for the time past the end of your tour.</li>
+                <li>Add the <strong>OT Reason</strong> and details, including notes and the category, then fill in the <strong>Back of Slip</strong> so page 2 is complete.</li>
+                <li>Tap <strong>Save day</strong>, then tap <strong>Generate DB Slip</strong> to preview the completed front and back.</li>
+                <li>Use <strong>Share</strong> or <strong>Download</strong> to keep the finished DB OT slip.</li>
+              </ol>
+            </details>
+          </div>
+        </article>
+
+        <article class="tut-card" data-topic="overtime" data-keywords="mark paid overtime paid detail check date paid date tax year year-end tax report unpaid paid totals select">
+          <div class="tut-media">
+            <div class="tut-video-wrap">
+              <video controls playsinline preload="metadata" poster="tutorials/posters/ot-mark-paid-walkthrough.png" aria-label="Tutorial 2: Mark Overtime and Paid Detail Paid video walkthrough">
+                <source src="tutorials/videos/ot-mark-paid-walkthrough.mp4" type="video/mp4">
+              </video>
+              <span class="tut-dur">1:03</span>
+            </div>
+          </div>
+          <div class="tut-body">
+            <div class="tut-meta">
+              <span class="tut-tag">Overtime &amp; Paid Detail</span>
+              <span class="tut-num">Tutorial 02</span>
+            </div>
+            <h2>Mark Overtime &amp; Paid Detail Paid</h2>
+            <p class="tut-desc">Mark overtime and Paid Detail entries as paid, and see how the <strong>Paid date</strong> and <strong>Check date</strong> work together. The Check Date always comes before the Paid Date, and the <strong>Check Date determines which calendar tax year</strong> you pay taxes on for that Paid Detail.</p>
+            <details class="tut-steps">
+              <summary>Step-by-step walkthrough</summary>
+              <ol>
+                <li>Open the <strong>Overtime &amp; Pay</strong> tab, tap <strong>Select</strong>, tick the unpaid entry, and tap <strong>Paid</strong>.</li>
+                <li>Pick the paid date on the calendar. The entry and its confirmation update right away.</li>
+                <li>On the <strong>Paid Detail</strong> tab, tap <strong>Select</strong>, tick the unpaid detail, and tap <strong>Mark paid</strong>.</li>
+                <li>Set the <strong>Paid date</strong> and the <strong>Check date</strong>. In this walkthrough the Paid date is <code>01/05/2027</code> and the Check date is <code>12/30/2026</code>.</li>
+                <li><strong>Check Date vs. Paid Date:</strong> the Check Date is always before the Paid Date, and it is the Check Date that determines which calendar tax year the Paid Detail counts toward &mdash; so a check dated in December 2026 counts in the 2026 tax year even though it was paid in January 2027.</li>
+                <li>Save. The entry shows as paid, and the <strong>PAID</strong> and <strong>UNPAID</strong> totals update at the top.</li>
               </ol>
             </details>
           </div>
@@ -170,7 +233,7 @@
         <article class="tut-card" data-topic="overtime" data-keywords="overtime paid detail cash ot time ot db ot detective bureau log overtime hours hh:mm 12:30 8:00 26:00">
           <div class="tut-media">
             <div class="tut-video-wrap">
-              <video controls playsinline preload="metadata" poster="tutorials/posters/02-overtime-paid-detail.png" aria-label="Tutorial 2: Logging Overtime and Paid Detail video walkthrough">
+              <video controls playsinline preload="metadata" poster="tutorials/posters/02-overtime-paid-detail.png" aria-label="Tutorial 3: Logging Overtime and Paid Detail video walkthrough">
                 <source src="tutorials/videos/02-overtime-paid-detail.mp4" type="video/mp4">
               </video>
               <span class="tut-dur">0:19</span>
@@ -179,7 +242,7 @@
           <div class="tut-body">
             <div class="tut-meta">
               <span class="tut-tag">Overtime &amp; Paid Detail</span>
-              <span class="tut-num">Tutorial 02</span>
+              <span class="tut-num">Tutorial 03</span>
             </div>
             <h2>Logging Overtime &amp; Paid Detail</h2>
             <p class="tut-desc">Log Cash OT, Time OT, and <strong>DB OT</strong> using 24-hour <code>HH:MM</code> clock entries, then review live monthly Cash OT, Time OT, and Paid Detail totals.</p>
@@ -198,7 +261,7 @@
         <article class="tut-card" data-topic="widgets" data-keywords="widgets home screen quick actions long press icon summary countdown ring payday rdo retirement large 4x4 medium 4x2">
           <div class="tut-media">
             <div class="tut-video-wrap">
-              <video controls playsinline preload="metadata" poster="tutorials/posters/03-widgets-quick-actions.png" aria-label="Tutorial 3: Home Screen Widgets and App-Icon Quick Actions video walkthrough">
+              <video controls playsinline preload="metadata" poster="tutorials/posters/03-widgets-quick-actions.png" aria-label="Tutorial 4: Home Screen Widgets and App-Icon Quick Actions video walkthrough">
                 <source src="tutorials/videos/03-widgets-quick-actions.mp4" type="video/mp4">
               </video>
               <span class="tut-dur">0:21</span>
@@ -207,7 +270,7 @@
           <div class="tut-body">
             <div class="tut-meta">
               <span class="tut-tag">Widgets &amp; Shortcuts</span>
-              <span class="tut-num">Tutorial 03</span>
+              <span class="tut-num">Tutorial 04</span>
             </div>
             <h2>Home Screen Widgets &amp; App-Icon Quick Actions</h2>
             <p class="tut-desc">Preview and customize Large (4&times;4) and Medium (4&times;2) Home Screen widgets, pick your countdown ring, and long-press the app icon for a live Overtime Summary.</p>
@@ -226,7 +289,7 @@
         <article class="tut-card" data-topic="recovery" data-keywords="undo recently deleted recovery restore swipe delete 9 second toast 30 days trash page 54">
           <div class="tut-media">
             <div class="tut-video-wrap">
-              <video controls playsinline preload="metadata" poster="tutorials/posters/04-undo-recently-deleted.png" aria-label="Tutorial 4: One-Tap Undo and Recently Deleted Recovery video walkthrough">
+              <video controls playsinline preload="metadata" poster="tutorials/posters/04-undo-recently-deleted.png" aria-label="Tutorial 5: One-Tap Undo and Recently Deleted Recovery video walkthrough">
                 <source src="tutorials/videos/04-undo-recently-deleted.mp4" type="video/mp4">
               </video>
               <span class="tut-dur">0:16</span>
@@ -235,7 +298,7 @@
           <div class="tut-body">
             <div class="tut-meta">
               <span class="tut-tag">Recovery &amp; Sync</span>
-              <span class="tut-num">Tutorial 04</span>
+              <span class="tut-num">Tutorial 05</span>
             </div>
             <h2>One-Tap Undo &amp; Recently Deleted Recovery</h2>
             <p class="tut-desc">Delete entries with confidence: catch accidental deletes right away with the 9-second Undo bar, or restore any entry for up to 30 days from Recently Deleted.</p>
@@ -303,7 +366,7 @@
         <p>Open the app on your phone or visit Support if you have a question or feature request.</p>
       </div>
       <div class="actions">
-        <a class="btn primary" href="https://nyyankeez86.github.io/FINEST-HQ/">Open the app</a>
+        <a class="btn primary" href="https://otjapp.com/app/">Open the app</a>
         <a class="btn ghost" href="support.html">Get support</a>
       </div>
     </section>
@@ -319,7 +382,7 @@
       <a href="privacy.html">Privacy</a>
       <a href="support.html">Support</a>
       <a href="delete-account.html">Delete account</a>
-      <a href="https://nyyankeez86.github.io/FINEST-HQ/">Open the app</a>
+      <a href="https://otjapp.com/app/">Open the app</a>
       <a class="foot-ig" href="https://www.instagram.com/otj.app?gwpx=MTFieGRmbmd1Zm5zaw%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer"><svg class="ig-glyph" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="currentColor"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span>Instagram <span class="foot-ig-handle">@otj.app</span></span></a>
     </nav>
     <p class="legal">This site has no advertising or analytics trackers. The app icon is the official On The Job artwork.</p>
