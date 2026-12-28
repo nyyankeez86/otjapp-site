@@ -17,7 +17,7 @@
   <meta property="og:url" content="https://otjapp.com/">
   <meta property="og:image" content="https://otjapp.com/assets/icon-512.png">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="styles.css?v=beta1">
+  <link rel="stylesheet" href="styles.css?v=beta2">
   <!-- Critical styles for the beta access request form, inlined so it looks right even if a browser
        still has an older cached copy of styles.css. -->
   <style>
@@ -44,7 +44,7 @@
   </style>
   
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
@@ -64,57 +64,64 @@
 
 <main id="main">
   <div class="wrap">
-    <section class="hero">
+    <section class="hero hero-access" id="request-access" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <img class="icon" src="assets/icon-192.png" width="72" height="72" alt="On The Job app icon: a navy shield with a patrol SUV, city skyline, bridge, and the On The Job wordmark.">
-        <h1>On The Job</h1>
-        <p class="lede">A scheduling app for patrol squads. Keep track of RDOs, paydays, Paid Detail, overtime, and team calendars in one place.</p>
-        <div class="actions">
-          <a class="btn primary" href="index.html#testflight-request" data-open-app>Open the app</a>
-          <a class="btn ghost" href="https://apps.apple.com/us/app/testflight/id899247664" target="_blank" rel="noopener">Get TestFlight</a>
-          <a class="btn ghost" href="https://play.google.com/apps/internaltest/4699884050681534966" target="_blank" rel="noopener">Get Google Play Alpha</a>
-        </div>
-        <p class="soon">App Store and Google Play <span>Coming soon</span></p>
-        <p class="note">iPhone beta: install Apple’s free TestFlight app first, then open your On The Job invite in it. Android beta: once you’re added as a tester, join Google Play Alpha with your Google account and install On The Job from Google Play.</p>
-        <p class="note">The app and calendars are free. Map and overtime tools are paid add-ons coming soon. The app is currently invite-only: request access in the app, and an administrator reviews it.</p>
-        <section class="section tf-request" id="testflight-request" aria-labelledby="tf-request-heading">
-          <div class="card tf-card">
-            <h2 id="tf-request-heading">Request beta access</h2>
-            <p class="tf-intro" id="tf-request-intro">On The Job is in beta on Apple TestFlight and Google Play Alpha Testing. Choose your device, enter your name and email, and we’ll send your invite to that email.</p>
-            <form id="tf-request-form" novalidate aria-describedby="tf-request-intro">
-              <fieldset class="tf-device" id="tf-device" aria-describedby="tf-device-note">
-                <legend>Device type <span class="req">(required)</span></legend>
-                <p class="tf-device-note" id="tf-device-note">Select the type of device you are using: Apple or Android.</p>
-                <div class="tf-device-options">
-                  <label class="tf-device-opt">
-                    <input type="radio" name="device" id="tf-device-apple" value="apple" required>
-                    <span class="tf-radio" aria-hidden="true"></span>
-                    <span class="tf-device-text"><strong>Apple</strong> <span>(iOS / TestFlight)</span></span>
-                  </label>
-                  <label class="tf-device-opt">
-                    <input type="radio" name="device" id="tf-device-android" value="android" required>
-                    <span class="tf-radio" aria-hidden="true"></span>
-                    <span class="tf-device-text"><strong>Android</strong> <span>(Google Play Alpha)</span></span>
-                  </label>
-                </div>
-              </fieldset>
-              <div class="field">
-                <label for="tf-name">Name</label>
-                <input id="tf-name" name="name" type="text" autocomplete="name" maxlength="100" required>
-              </div>
-              <div class="field">
-                <label for="tf-email">Email</label>
-                <input id="tf-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="tf-email-hint">
-                <p class="tf-hint" id="tf-email-hint" aria-live="polite">Use the email for your Apple ID or Google account.</p>
-              </div>
-              <div class="hp" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
-                <input id="tf-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-              </div>
-              <button class="btn primary" type="submit" id="tf-submit">Request access</button>
-            </form>
-            <p class="tf-msg" id="tf-request-msg" role="status" aria-live="polite"></p>
+        <span class="anchor-alias" id="testflight-access" aria-hidden="true"></span>
+        <div class="hero-intro">
+          <img class="icon" src="assets/icon-192.png" width="56" height="56" alt="On The Job app icon: a navy shield with a patrol SUV, city skyline, bridge, and the On The Job wordmark.">
+          <div class="hero-intro-text">
+            <h1 id="hero-title">On The Job</h1>
+            <p class="lede">A scheduling app for patrol squads: RDOs, paydays, Paid Detail, overtime, and team calendars in one place.</p>
           </div>
-        </section>
+        </div>
+    <section class="tf-request" id="testflight-request" aria-labelledby="tf-request-heading">
+      <div class="card tf-card">
+        <p class="tf-step"><span>Step 1 of 2</span></p>
+        <h2 id="tf-request-heading">Request iOS / Android Beta Access</h2>
+        <p class="tf-intro" id="tf-request-intro">Choose your device, enter your name and email, and we’ll send your beta invite to that email.</p>
+        <form id="tf-request-form" novalidate aria-describedby="tf-request-intro">
+          <fieldset class="tf-device" id="tf-device" aria-describedby="tf-device-note">
+            <legend>Device type <span class="req">(required)</span></legend>
+            <p class="tf-device-note" id="tf-device-note">Select the type of device you are using: Apple or Android.</p>
+            <div class="tf-device-options">
+              <label class="tf-device-opt">
+                <input type="radio" name="device" id="tf-device-apple" value="apple" required>
+                <span class="tf-radio" aria-hidden="true"></span>
+                <span class="tf-device-text"><strong>Apple</strong> <span>(iOS / iPhone)</span></span>
+              </label>
+              <label class="tf-device-opt">
+                <input type="radio" name="device" id="tf-device-android" value="android" required>
+                <span class="tf-radio" aria-hidden="true"></span>
+                <span class="tf-device-text"><strong>Android</strong> <span>(Google Play beta)</span></span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="tf-name">Name</label>
+            <input id="tf-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+          </div>
+          <div class="field">
+            <label for="tf-email">Email</label>
+            <input id="tf-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="tf-email-hint">
+            <p class="tf-hint" id="tf-email-hint" aria-live="polite">Use the email for your Apple ID or Google account.</p>
+          </div>
+          <div class="hp" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+            <input id="tf-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          </div>
+          <button class="btn primary" type="submit" id="tf-submit">Request beta access</button>
+        </form>
+        <p class="tf-msg" id="tf-request-msg" role="status" aria-live="polite"></p>
+        <div class="tf-done" id="tf-done" hidden tabindex="-1" role="status" aria-live="polite" aria-labelledby="tf-done-heading">
+          <p class="tf-step tf-step-done"><span>Step 2 of 2</span></p>
+          <h3 id="tf-done-heading">Request received</h3>
+          <p class="tf-done-text" id="tf-done-text"></p>
+          <a class="btn primary tf-done-cta" id="tf-done-cta" href="https://apps.apple.com/us/app/testflight/id899247664" target="_blank" rel="noopener">Download Apple TestFlight</a>
+          <p class="tf-done-help" id="tf-done-help"></p>
+          <button type="button" class="tf-again" id="tf-again">Submit another request</button>
+        </div>
+        <p class="tf-already" id="tf-already">Already approved?<a href="https://apps.apple.com/us/app/testflight/id899247664" target="_blank" rel="noopener">Open TestFlight</a> <span aria-hidden="true">·</span> <a href="https://play.google.com/apps/internaltest/4699884050681534966" target="_blank" rel="noopener">Open Google Play</a></p>
+      </div>
+    </section>
       </div>
       <figure class="phone hero-phone">
         <picture>
@@ -123,6 +130,9 @@
         </picture>
         <figcaption>My schedule</figcaption>
       </figure>
+    </section>
+
+    <section class="section mobile-shots" aria-label="App screenshots with sample data">
       <div class="phones" aria-label="App screenshots with sample data">
         <figure class="phone">
       <picture>
@@ -217,6 +227,7 @@
     </figure>
       </div>
     </section>
+
 
 
     <section class="section shot-section" aria-labelledby="shots-heading">
@@ -396,7 +407,7 @@
     <p class="legal">This site has no advertising or analytics trackers. The app icon is the official On The Job artwork.</p>
   </div>
 </footer>
-<script src="testflight-request.js?v=beta1" defer></script>
+<script src="testflight-request.js?v=beta2" defer></script>
 <script src="open-app.js?v=beta1" defer></script>
 </body>
 </html>

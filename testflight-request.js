@@ -1,13 +1,29 @@
-/* otjapp.com — "Request beta access" form (Apple TestFlight or Google Play Alpha).
+/* otjapp.com — "Request iOS / Android Beta Access" form (Apple TestFlight or Google Play beta).
    Saves device + name + email to Supabase (public.testflight_requests) with the PUBLIC publishable key.
    The table is insert-only for the public: nobody can read the list from this site.
-   The notification email to the official address is sent server-side by a database trigger. */
+   The notification email to the official address is sent server-side by a database trigger.
+   After a successful request, the form is replaced in place by a Step 2 confirmation card with a
+   button to the beta app for the platform the person selected. */
 (function () {
   'use strict';
   var SUPABASE_URL = 'https://lgcsfdfdkzrzcefhpsqv.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_rIVT3EukkFgR7FCalcMkXw_ZxTH4zSR';
   var ENDPOINT = SUPABASE_URL + '/rest/v1/testflight_requests';
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var PLATFORMS = {
+    apple: {
+      href: 'https://apps.apple.com/us/app/testflight/id899247664',
+      cta: 'Download Apple TestFlight',
+      text: 'Thanks! We’ll send your TestFlight invite to that email.',
+      help: 'Install Apple’s free TestFlight app now so you’re ready to install On The Job as soon as your invite arrives.'
+    },
+    android: {
+      href: 'https://play.google.com/apps/internaltest/4699884050681534966',
+      cta: 'Open Google Play Beta',
+      text: 'Thanks! We’ll send your Google Play beta invite to that email.',
+      help: 'Open Google Play with the same Google account you entered here to accept the invite and install the beta once you’re approved.'
+    }
+  };
 
   var form = document.getElementById('tf-request-form');
   if (!form) return;
@@ -20,6 +36,14 @@
   var deviceEl = document.getElementById('tf-device');
   var radios = Array.prototype.slice.call(form.querySelectorAll('input[name="device"]'));
   var hint = document.getElementById('tf-email-hint');
+  var intro = document.getElementById('tf-request-intro');
+  var heading = document.getElementById('tf-request-heading');
+  var step = document.querySelector('#testflight-request .tf-step:not(.tf-step-done)');
+  var done = document.getElementById('tf-done');
+  var doneText = document.getElementById('tf-done-text');
+  var doneCta = document.getElementById('tf-done-cta');
+  var doneHelp = document.getElementById('tf-done-help');
+  var again = document.getElementById('tf-again');
   var HINTS = {
     '': 'Use the email for your Apple ID or Google account.',
     apple: 'Use the email for your Apple ID.',
@@ -53,6 +77,45 @@
     form.setAttribute('aria-busy', b ? 'true' : 'false');
   }
 
+  function showDone(device, email) {
+    if (!done || !PLATFORMS[device]) {
+      show('ok', 'Thanks! We’ll send your ' + (device === 'android' ? 'Google Play' : 'TestFlight') + ' invite to that email.');
+      resetForm();
+      return;
+    }
+    var p = PLATFORMS[device];
+    doneCta.href = p.href;
+    doneCta.textContent = p.cta;
+    doneCta.setAttribute('target', '_blank');
+    doneCta.setAttribute('rel', 'noopener');
+    doneText.textContent = email ? p.text.replace('that email', email) : p.text;
+    doneHelp.textContent = p.help;
+    done.setAttribute('data-platform', device);
+    show('', '');
+    form.hidden = true;
+    if (intro) intro.hidden = true;
+    if (heading) heading.hidden = true;
+    if (step) step.hidden = true;
+    done.hidden = false;
+    resetForm();
+    try { done.focus({ preventScroll: true }); } catch (e) { done.focus(); }
+    var card = done.closest ? done.closest('.tf-card') : null;
+    if (card && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: 'start' });
+  }
+
+  if (again) {
+    again.addEventListener('click', function () {
+      done.hidden = true;
+      form.hidden = false;
+      if (intro) intro.hidden = false;
+      if (heading) heading.hidden = false;
+      if (step) step.hidden = false;
+      show('', '');
+      resetForm();
+      if (radios[0]) radios[0].focus();
+    });
+  }
+
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var device = getDevice();
@@ -83,8 +146,7 @@
     }
     // Honeypot filled: a bot. Pretend it worked and save nothing.
     if (hpEl && hpEl.value) {
-      show('ok', 'Thanks! We’ll send your invite to that email.');
-      resetForm();
+      showDone(device, '');
       return;
     }
 
@@ -114,8 +176,7 @@
     }).then(function (result) {
       setBusy(false);
       if (result === 'ok') {
-        show('ok', 'Thanks! We’ll send your ' + (device === 'android' ? 'Google Play Alpha' : 'TestFlight') + ' invite to that email.');
-        resetForm();
+        showDone(device, email);
       } else {
         show('err', 'Sorry, we couldn’t save your request. Please try again in a moment.');
       }

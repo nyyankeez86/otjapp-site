@@ -246,3 +246,77 @@ code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:4px}
   .app-picker a.app-picker-opt{background:#1d3b66;border-color:#60a5fa}
   .app-picker a.app-picker-opt:hover{background:#254a7e;border-color:#93c5fd}
 }
+
+/* FHA-312: beta access request first — compact hero + request form at the top */
+.anchor-alias{display:block;height:0;scroll-margin-top:12px}
+#request-access,#testflight-request{scroll-margin-top:12px}
+main{padding-top:18px}
+.hero.hero-access{align-items:start;gap:20px;padding:4px 0 8px}
+.hero-access .hero-intro{display:flex;align-items:center;gap:14px;margin:0 0 14px}
+.hero-access .hero-intro .icon{width:56px;height:56px;border-radius:14px;margin:0;flex:none}
+.hero-access .hero-intro-text{min-width:0}
+.hero-access h1{font-size:clamp(1.6rem,4.5vw,2.2rem);margin:0 0 4px}
+.hero-access .lede{font-size:1rem;margin:0;max-width:34rem}
+.hero-access .hero-copy .tf-request{margin:0}
+.hero-access .hero-copy .tf-card{max-width:38rem;padding:18px}
+.hero-access .hero-phone{margin-top:0}
+.tf-step{margin:0 0 8px}
+.tf-step span{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--ink);font-size:.8rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.tf-card h2{font-size:1.35rem;line-height:1.25}
+.tf-card .tf-intro{margin:0 0 14px}
+.tf-card [hidden]{display:none!important}
+.tf-already{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:.92rem;color:var(--muted)}
+.tf-already a{font-weight:600;color:var(--accent)}
+.tf-already span{margin:0 4px;color:var(--muted)}
+
+/* Step 2: post-submit confirmation card */
+.tf-done{outline:none}
+.tf-done:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-radius:8px}
+.tf-done h3{margin:0 0 8px;font-size:1.35rem;line-height:1.25;color:var(--ink)}
+.tf-done .tf-step-done span{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok-fg)}
+.tf-done-text{margin:0 0 16px;padding:10px 12px;border-radius:10px;background:var(--ok-bg);border:1px solid var(--ok-line);color:var(--ok-fg);font-weight:600;overflow-wrap:anywhere}
+.tf-card .tf-done-cta{display:flex;width:100%;min-height:54px;font-size:1.08rem;text-align:center;padding:10px 18px}
+.tf-done-help{margin:12px 0 0;color:var(--ink);font-size:.95rem}
+.tf-again{display:inline-block;margin:14px 0 0;padding:6px 2px;background:none;border:0;font:inherit;font-size:.92rem;font-weight:600;color:var(--accent);text-decoration:underline;cursor:pointer;min-height:40px}
+.tf-again:focus-visible,.tf-done-cta:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.mobile-shots{margin-top:20px}
+.mobile-shots .phones{padding-bottom:4px}
+@media (min-width:720px){
+  main{padding-top:24px}
+  .hero.hero-access{grid-template-columns:minmax(0,1fr) 260px;gap:36px;padding:8px 0 8px;align-items:start}
+  .mobile-shots{display:none}
+  .tf-card .tf-done-cta{width:auto;min-width:18rem}
+}
+@media (min-width:960px){
+  .hero.hero-access{grid-template-columns:minmax(0,1fr) 280px}
+  .hero-access .hero-phone{width:280px;flex-basis:280px}
+}
+@media (max-width:420px){
+  .hero-access .hero-copy .tf-card{padding:16px 14px}
+  .hero-access .hero-intro .icon{width:48px;height:48px}
+}
+.hero-copy{position:relative}
+.anchor-alias{position:absolute;top:0;left:0}
+/* Compact the request card so the whole form fits above the fold */
+.hero-access .tf-card .tf-intro{margin:0 0 10px}
+.hero-access .tf-device{margin:0 0 12px}
+.hero-access .tf-card .field{margin:0 0 10px}
+.hero-access .tf-card .tf-device-opt{min-height:52px;padding:8px 12px}
+.hero-access .tf-card .field input{min-height:44px}
+.hero-access .tf-already{margin-top:12px;padding-top:10px}
+@media (max-width:719px){
+  body.home .site-header{padding-bottom:6px}
+  body.home .site-nav a{padding:6px 9px;min-height:36px}
+  main{padding-top:12px}
+  .hero-access .hero-intro{margin-bottom:10px}
+  .hero-access .tf-device-options{grid-template-columns:1fr 1fr;gap:8px}
+  .hero-access .tf-card .tf-device-note{margin-bottom:8px}
+}
+@media (max-width:719px){
+  .hero-access .tf-card .tf-device-note{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
+  .hero-access .tf-device legend{margin-bottom:8px}
+  .hero-access .hero-intro{margin-bottom:8px}
+  main{padding-top:10px}
+}
+.tf-already a:first-of-type{margin-left:.35em}
