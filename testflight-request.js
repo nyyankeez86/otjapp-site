@@ -18,7 +18,7 @@
       help: 'Install Apple’s free TestFlight app now so you’re ready to install On The Job as soon as your invite arrives.'
     },
     android: {
-      href: 'https://play.google.com/apps/internaltest/4699884050681534966',
+      href: 'https://play.google.com/apps/testing/com.onthejobapps.app',
       cta: 'Open Google Play Beta',
       text: 'Thanks! We’ll send your Google Play beta invite to that email.',
       help: 'Open Google Play with the same Google account you entered here to accept the invite and install the beta once you’re approved.'
